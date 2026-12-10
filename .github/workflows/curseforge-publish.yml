@@ -28,6 +28,11 @@ on:
           - all
           - forge
           - neoforge
+      build_only:
+        description: Build and verify both JARs without uploading anything to CurseForge
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -138,6 +143,7 @@ jobs:
           }
 
       - name: Publish Forge mod file
+        if: ${{ inputs.build_only != true }}
         uses: Kira-NT/mc-publish@v3
         with:
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
@@ -253,6 +259,7 @@ jobs:
           }
 
       - name: Publish NeoForge mod file
+        if: ${{ inputs.build_only != true }}
         uses: Kira-NT/mc-publish@v3
         with:
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
