@@ -20,6 +20,7 @@ GLOBAL_EXCLUDE_AUTO = true
 NBT = true
 EFFECT = true
 ATTRIBUTE = true
+FIRE_INTERVAL_LIMITS = []
 ```
 
 - `GLOBAL`: allow eligible TACZ guns in `SEMI` or `BURST` mode to fire continuously. When enabled, `NBT`, `EFFECT`, and `ATTRIBUTE` do not restrict the result.
@@ -29,10 +30,31 @@ ATTRIBUTE = true
 - `NBT`: allow gun stacks whose root tag contains `AUTOallow:1b`.
 - `EFFECT`: allow players carrying the `tacz_autofire:autofire` effect.
 - `ATTRIBUTE`: allow players whose `tacz_autofire:autofire` attribute value is greater than zero.
+- `FIRE_INTERVAL_LIMITS`: per-gun minimum interval between two shots, described below.
 
 When `GLOBAL` is disabled, the enabled `NBT`, `EFFECT`, and `ATTRIBUTE` conditions work independently and are combined with OR logic. Enabling multiple conditions allows any of them to grant continuous fire.
 
 The global rules are evaluated in this order: `GLOBAL_BLACKLIST` > `GLOBAL_WHITELIST` > `GLOBAL_EXCLUDE_AUTO`. These lists are ignored when `GLOBAL` is disabled. Use the complete TACZ `gunid` shown in the gun item's NBT, including its namespace, such as `tacz:ak47`. If a gun ID appears in both lists, the blacklist wins.
+
+### Fire rate limiter
+
+`FIRE_INTERVAL_LIMITS` slows selected guns down so they stay controllable when this addon lets them fire continuously. Every entry is `gun_id=milliseconds`, and `*` is the fallback for all other guns:
+
+```toml
+FIRE_INTERVAL_LIMITS = [
+    "tacz:glock_18c=300",
+    "tacz:ak47=150",
+    "*=250"
+]
+```
+
+- The value is the minimum time between the start of two shots, in milliseconds. `300` is roughly 200 rounds per minute; TACZ's own interval is `60000 / RPM`.
+- A per-gun entry wins over `*=`.
+- The limiter can only slow a gun down. If a value is shorter than the interval the gun already has from its TACZ data (or from an RPM-modifying attachment), it has no effect, so it never speeds a gun up.
+- TACZ reads this value on both the client and the server; the same limit gates client prediction and server-side shot validation.
+- It is independent of `GLOBAL`, and it also applies to native automatic guns and to manual clicking.
+
+`TaCZ` `BURST` fire mode keeps the gun pack's own burst timing for both the rounds inside a volley and the gap between volleys, so this limiter does not change it. Use `GLOBAL_BLACKLIST` if a burst weapon should not auto-fire at all.
 
 To opt in an existing gun with vanilla commands, drop it on the ground and run:
 
@@ -69,10 +91,10 @@ The addon uses a required versioned network channel, so clients missing the addo
 
 ## Development
 
-The default `tacz_jar` in `gradle.properties` points to the adjacent local TACZ build:
+The default `tacz_jar` in `gradle.properties` points to a local TACZ build inside the project, which is ignored by Git:
 
 ```text
-../TACZ-1.20.1/build/libs/tacz-1.20.1-1.1.8-hotfix.jar
+libs/tacz-forge-1.20.1-1.2.0-hotfix2.jar
 ```
 
-Change that property when using a different development layout.
+Place the TACZ `1.2.0-hotfix2` Forge 1.20.1 JAR there, or change that property when using a different development layout. The release workflow builds TACZ from the `MCModderAnchor/TACZ` `1.20.1` branch and passes its output with `-Ptacz_jar`.

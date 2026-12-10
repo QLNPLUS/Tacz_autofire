@@ -103,7 +103,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew build --no-daemon \
-            -Ptacz_jar="$GITHUB_WORKSPACE/TACZ-1.20.1/build/libs/tacz-1.20.1-1.1.8-hotfix.jar"
+            -Ptacz_jar="$GITHUB_WORKSPACE/TACZ-1.20.1/build/libs/tacz-forge-1.20.1-1.2.0-hotfix2.jar"
 
       - name: Verify Forge artifact
         env:
@@ -201,8 +201,8 @@ jobs:
       - name: Check out TACZ NeoForge dependency
         uses: actions/checkout@v4
         with:
-          repository: MUKSC/TACZ-1.21.1
-          ref: neoforge/1.21.1
+          repository: MCModderAnchor/TACZ
+          ref: 1.21.1
           path: TACZ-1.21.1
 
       - name: Build TACZ NeoForge dependency
@@ -216,7 +216,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew build --no-daemon \
-            -Ptacz_jar="$GITHUB_WORKSPACE/TACZ-1.21.1/build/libs/tacz-neoforge-1.21.1-1.1.8-hotfix-r6.jar"
+            -Ptacz_jar="$GITHUB_WORKSPACE/TACZ-1.21.1/build/libs/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar"
 
       - name: Verify NeoForge artifact
         env:
