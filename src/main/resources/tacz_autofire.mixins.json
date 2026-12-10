@@ -4,6 +4,9 @@
   "package": "com.qyl27.taczautofire.mixin",
   "compatibilityLevel": "JAVA_21",
   "refmap": "tacz_autofire.refmap.json",
+  "mixins": [
+    "GunDataMixin"
+  ],
   "client": [
     "ShootKeyMixin"
   ],

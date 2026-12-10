@@ -1,5 +1,19 @@
 # TACZ Auto Fire — Changelog
 
+## 1.5.0
+
+### NeoForge 1.21.1
+
+- Added `FIRE_INTERVAL_LIMITS`, a fire rate limiter that matches complete TACZ gun IDs such as `["tacz:glock_18c=300"]`, with `*=milliseconds` as the fallback for every gun without its own entry.
+- A configured interval is a minimum only: it can slow a gun down but never speed one up, and it is independent of `GLOBAL`, so it also affects native automatic guns.
+- The limiter is applied inside TACZ's `GunData#getShootInterval`, so the same value gates client prediction and server-side shot validation.
+
+### NeoForge 1.21.1（中文）
+
+- 新增 `FIRE_INTERVAL_LIMITS` 射速限制：按完整 TACZ gunid 匹配，例如 `["tacz:glock_18c=300"]`；`*=毫秒` 作为其余枪械的兜底值。
+- 配置值只作为最小间隔，只能减慢枪械、不会加快；且与 `GLOBAL` 无关，原生全自动枪械同样生效。
+- 上限作用于 TACZ 的 `GunData#getShootInterval`，客户端预测与服务端开火校验使用同一数值。
+
 ## 1.4.1
 
 ### NeoForge 1.21.1

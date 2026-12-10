@@ -14,6 +14,7 @@ public final class AutoFireConfig {
     public static final ModConfigSpec.BooleanValue NBT;
     public static final ModConfigSpec.BooleanValue EFFECT;
     public static final ModConfigSpec.BooleanValue ATTRIBUTE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> FIRE_INTERVAL_LIMITS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -52,6 +53,15 @@ public final class AutoFireConfig {
                         "Allow players whose tacz_autofire:autofire attribute value is greater than zero.",
                         "The attribute is syncable so the client can evaluate it, e.g. set via /attribute.")
                 .define("ATTRIBUTE", true);
+        FIRE_INTERVAL_LIMITS = builder.comment(
+                        "Minimum interval between two shots, per gun ID, in milliseconds.",
+                        "Entries use the form gun_id=milliseconds, for example [\"tacz:glock_18c=300\"].",
+                        "The special entry \"*=milliseconds\" is the fallback for every gun without its own entry.",
+                        "A configured interval can only slow a gun down; values shorter than the gun's own TACZ RPM have no effect.",
+                        "Because TACZ validates shots with the same value, the limit also applies to the server, not just to client prediction.",
+                        "This setting is independent of GLOBAL: it applies to every TACZ gun, including native automatic ones.")
+                .defineList("FIRE_INTERVAL_LIMITS", List.of(),
+                        FireIntervalLimits::isValidEntry);
         SPEC = builder.build();
     }
 
