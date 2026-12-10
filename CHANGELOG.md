@@ -8,6 +8,8 @@
 - A configured interval is a minimum only: it can slow a gun down but never speed one up, and it is independent of `GLOBAL`, so it also affects native automatic guns.
 - The limiter is applied inside TACZ's `GunData#getShootInterval`, so the same value gates client prediction and server-side shot validation.
 
+---
+
 ### Forge 1.20.1（中文）
 
 - 新增 `FIRE_INTERVAL_LIMITS` 射速限制：按完整 TACZ gunid 匹配，例如 `["tacz:glock_18c=300"]`；`*=毫秒` 作为其余枪械的兜底值。
